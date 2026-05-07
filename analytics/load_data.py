@@ -13,3 +13,5 @@ DATABASE_NAME = os.getenv('DATABASE_NAME')
 df = pd.read_csv('data_sources/Churn_Modelling.csv')
 
 engine = create_engine(f'mysql+mysqlconnector://{USERNAME}:{PASSWORD}@{DEV_TYPE}/{DATABASE_NAME}')
+
+df.to_sql('churn_data', con=engine, index=False, if_exists='append')
